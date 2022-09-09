@@ -1,27 +1,29 @@
 This is the core mechanic of the game. It is how elements from other dimensions are
 brought into the base reality of the game.
 
-# Key elements used in the implementation
+This mechanic works by determining what elements intersect the sphere of influence of a spectrum shifting lamp and communicates these changes directly to those items. It is then up to the unique implementation of these items to determine how they react to the changes.
+
+# Implementation Elements
 
 - Light masks
-  - These were special types of lights that allowed for specific things to be shown while other things were hidden.
-  - What was to be shown and hidden could be controlled by which *layer* an item existed in.
-  - A texture dictated the range and shape of the light.
+- These are special types of lights that allowed for specific things to be shown while other things were hidden.
+- *Layers* are used to determine which items will be "lit" by lights.
+- A texture dictates the range and shape of the light.
 - Physics collisions
-  - The physics system was used to determine what items were within the sphere of influence of a light mask.
-  - Like light masks, these were also controlled by layers and masks which dictated which items were affected by the physics system and which items weren't.
+- The physics system is used to determine what items are within the sphere of influence of a light mask.
+- Like light masks, layers are used to dictate which items are affected by the physics system.
 - Duck typing functions
-  - GDScript does not have a concept of interfaces, so instead, we used a system of functions that were expected to exist on objects.
-  - With this assumption, any item which comes into the sphere of influence of a light mask would have specific functions called on it. If the item didn't support merging spectrums, then it wouldn't have those functions, and it would simply be ignored.
-  - Lamps are responsible for collision detection with everything else and dictating when things should switch spectrums
-  - This enabled a central point of control for the entire system. Everything else is responsible for their movement and behavior, and the lamps are responsible for determining when they should be merged in.
+- GDScript does not have function interfaces. Instead, we call a set of functions that are expected to exist on objects.
+- With this assumption, any item which comes into the sphere of influence of a light mask would have specific functions called on it. If the item didn't support merging spectrums, then it wouldn't have those functions, and it would simply be ignored.
+- Lamps are responsible for collision detection with everything else and dictating when things should switch spectrums.
+- This enables a central point of control for the entire system. Everything else is responsible for their movement and behavior, and the lamps are responsible for determining when they should be merged in.
 - Animation Players
-  - To offload per-frame code processing, many pre-determined movements were stored as animations and played back.
-  - This allowed for movements to be processed and played back only when they were needed, and not every frame.
+- To offload per-frame code processing, many pre-determined movements are stored as animations and played back.
+- This allowed for movements to be processed and played back only when they were needed, and not every frame.
 
 # To be spectrum switching compliant...
 
-Four things are required to be spectrum switching compliant:
+Four things are required for an item to switch spectrums:
 
 1. Be a physics body of some kind (to be detected by the lamp)
 2. Implement `on_lamp_entered(spectrums: int)`
@@ -52,9 +54,9 @@ The lamp state is stored as a bitfield. This representation enables the state to
 
 For more information on how the lamp state is stored, see [`_lamp_state`](https://option-2-games.github.io/Spectral-Shift/#File:spectrum_lamp.gd:_lamp_state)
 
-Managing the states of these bits are simplified by the use of the
+Managing the states of these bits is simplified by the use of the
 [`Spectrum` enum](https://option-2-games.github.io/Spectral-Shift/#File:constants.gd:Spectrum)
-. This enum is used to represent the different spectrums that can be used in the game. To access the appropriate bit for a given spectrum, left shift a `1` by teh value of the enum value. For example, to get the bit for the red spectrum, you would do `1 << Constants.Spectrum.RED`. This will give you the bit `0b0010` which can then be applied as a mask on `_lamp_state` to manipulate the state.
+. This enum is used to represent the different spectrums that can be used in the game. To access the appropriate bit for a given spectrum, left shift a `1` by the value of the enum value. For example, to get the bit for the red spectrum, you would do `1 << Constants.Spectrum.RED`. This will give you the bit `0b0010` which can then be applied as a mask on `_lamp_state` to manipulate the state.
 
 # Changing spectrums
 
