@@ -6,3 +6,4 @@ and how the game's mechanics are implemented.
 # Mechanics
 
 - \[\[Spectrum Shifting\]\]
+- \[\[Spectrum Switching\]\]
