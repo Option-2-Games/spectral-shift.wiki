@@ -3,13 +3,14 @@ interact with. The alternative method is deploying \[\[Spectrum Crystals\]\].
 
 # Implementation Elements
 
-- Sprites
+- [Sprites](https://docs.godotengine.org/en/stable/classes/class_sprite.html?highlight=sprite)
   - Image textures of the segments.
   - Are imported as white and colored using `modulate`.
   - The full circle is made from individual segments.
-- `SceneTreeTween`
-  - Built-in tween node for each scene for running "fire and forget" animations.
-- Labels
+- [`SceneTreeTween`](https://docs.godotengine.org/en/stable/classes/class_scenetreetween.html?highlight=scenetreetween)
+  - Built-in tween node for each scene for running "fire and forget"
+    animations.
+- [Labels](https://docs.godotengine.org/en/stable/classes/class_label.html?highlight=label)
   - UI label element for the "ON"/"OFF" text.
 - Access to a Spectrum Lamp object
   - Must be provided the `NodePath` to a `SpectrumLamp` in the scene
@@ -17,21 +18,23 @@ interact with. The alternative method is deploying \[\[Spectrum Crystals\]\].
 # How it works
 
 The player clicks anywhere on the screen to summon the switcher. Once they
-select a spectrum, the `exclude_spectrum(spectrum: int)` function is called on
-the `SpectrumLamp` object.
+select a spectrum, the [`exclude_spectrum(spectrum: int)`](https://option-2-games.github.io/Spectral-Shift/#File:spectrum_lamp.gd:exclude_spectrum)
+function is called on the `SpectrumLamp` object.
 
 ## How does selection work
 
 To make a selection the player must drag their mouse outside the center circle
 and over (or past) one of the spectrum segments. Once a segment is hovered
-over, an intermediate `_selecting_spectrum` variable is set. This will be
-changed during the selection process. Once the player releases the mouse, the
-selection is saved into the `_selected_segment` variable and the decision is
-passed onto the `SpectrumLamp` object.
+over, an intermediate [`_selecting_spectrum`](https://option-2-games.github.io/Spectral-Shift/#File:spectrum_switcher.gd:_selecting_spectrum)
+variable is set. This will be changed during the selection process. Once the
+player releases the mouse, the selection is saved into the
+[`_selected_segment`](https://option-2-games.github.io/Spectral-Shift/#File:spectrum_switcher.gd:_selected_spectrum)
+variable and the decision is passed onto the `SpectrumLamp` object.
 
 If the player drags their mouse back into the center circle and does not pass
 any of the spectrum segments, the selection is considered canceled and the
-`_selected_segment` variable remains unchanged.
+[`_selected_segment`](https://option-2-games.github.io/Spectral-Shift/#File:spectrum_switcher.gd:_selected_spectrum)
+variable remains unchanged.
 
 ## How calculating which segments are selected works
 

@@ -18,7 +18,7 @@ determine how they react to the changes.
     influence of a light mask.
   - Like light masks, layers are used to dictate which items are affected by the
     physics system.
-- Duck typing functions
+- [Duck typing functions](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_advanced.html?highlight=Duck%20typing#duck-typing)
   - GDScript does not have function interfaces. Instead, we call a set of
     functions that are expected to exist on objects.
   - With this assumption, any item which comes into the sphere of influence of a
@@ -30,7 +30,7 @@ determine how they react to the changes.
   - This enables a central point of control for the entire system. Everything
     else is responsible for their movement and behavior, and the lamps are
     responsible for determining when they should be merged in.
-- Animation Players
+- [Animation Players](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html?highlight=Animationplayer)
   - To offload per-frame code processing, many pre-determined movements are
     stored as animations and played back.
   - This allowed for movements to be processed and played back only when they
