@@ -4,15 +4,15 @@ interact with. The alternative method is deploying \[\[Spectrum Crystals\]\].
 # Implementation Elements
 
 - Sprites
-- Image textures of the segments.
-- Are imported as white and colored using `modulate`.
-- The full circle is made from individual segments.
+  - Image textures of the segments.
+  - Are imported as white and colored using `modulate`.
+  - The full circle is made from individual segments.
 - `SceneTreeTween`
-- Built-in tween node for each scene for running "fire and forget" animations.
+  - Built-in tween node for each scene for running "fire and forget" animations.
 - Labels
-- UI label element for the "ON"/"OFF" text.
+  - UI label element for the "ON"/"OFF" text.
 - Access to a Spectrum Lamp object
-- Must be provided the `NodePath` to a `SpectrumLamp` in the scene
+  - Must be provided the `NodePath` to a `SpectrumLamp` in the scene
 
 # How it works
 
